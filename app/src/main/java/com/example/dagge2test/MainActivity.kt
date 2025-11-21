@@ -1,0 +1,37 @@
+package com.example.dagge2test
+
+import android.content.Context
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.example.dagge2test.di.DaggerAppComponent
+import javax.inject.Inject
+
+
+class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var computer: Computer
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        testDagger()
+    }
+
+    fun testDagger() {
+        DaggerAppComponent.create().inject(this)
+
+        Log.d("hello", computer.toString())
+    }
+}
